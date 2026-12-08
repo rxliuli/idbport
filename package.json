@@ -20,7 +20,7 @@
     "test:browser": "vitest --workspace=vitest.workspace.ts"
   },
   "dependencies": {
-    "@extport/sdk": "^0.0.12",
+    "@extport/sdk": "^0.0.13",
     "@rxliuli/file-saver": "^2.0.5",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.101.4",
