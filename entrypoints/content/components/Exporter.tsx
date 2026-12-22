@@ -9,6 +9,7 @@ import { useUnmount } from 'react-use'
 import { toast } from 'sonner'
 import { ExpectedError } from '@/lib/error'
 import { Progress } from '@/components/ui/progress'
+import { reviewPrompt } from '@/lib/review'
 
 export function Exporter() {
   const [name, setName] = useState<string | undefined>('')
@@ -58,9 +59,13 @@ export function Exporter() {
       console.log(
         `Exported database ${name} in ${end - start}ms, total ${total}`,
       )
+      void reviewPrompt.recordAction()
+      return true
     },
-    onSuccess: () => {
-      toast.success('Exported database successfully')
+    onSuccess: (exported) => {
+      if (exported) {
+        toast.success('Exported database successfully')
+      }
     },
     onError: (error) => {
       setProgress(0)

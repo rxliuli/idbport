@@ -7,6 +7,7 @@ import { CircleStopIcon, UploadIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import { useUnmount } from 'react-use'
 import { Progress } from '@/components/ui/progress'
+import { reviewPrompt } from '@/lib/review'
 
 export function Importer() {
   const [name, setName] = useState<string>('')
@@ -44,6 +45,7 @@ export function Importer() {
         },
       })
       toast.success('Import Success')
+      void reviewPrompt.recordAction()
       const end = Date.now()
       console.log(
         `Imported database ${name} in ${end - start}ms, total ${total}`,

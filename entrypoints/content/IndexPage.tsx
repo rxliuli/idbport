@@ -10,6 +10,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Exporter } from './components/Exporter'
 import { Importer } from './components/Importer'
+import { ReviewPrompt } from './components/ReviewPrompt'
 import { Button } from '@/components/ui/button'
 import { XIcon } from 'lucide-react'
 import { useOpen } from '@/integrations/dialog/open'
@@ -33,7 +34,7 @@ export function IndexPage() {
       )}
       onClick={onClickMask}
     >
-      <Card className="w-[500px] max-h-[80vh] overflow-hidden flex flex-col">
+      <Card className="w-[500px] max-w-[calc(100vw-2rem)] max-h-[80vh] overflow-hidden flex flex-col">
         <CardHeader>
           <div>
             <CardTitle>IndexedDB Data Management</CardTitle>
@@ -42,8 +43,13 @@ export function IndexPage() {
             </CardDescription>
           </div>
           <CardAction>
-            <Button variant={'ghost'} size={'icon'} onClick={toggle}>
-              <XIcon className="w-4 h-4" />
+            <Button
+              variant={'ghost'}
+              size={'icon'}
+              aria-label="Close IndexedDB Data Management"
+              onClick={toggle}
+            >
+              <XIcon aria-hidden="true" className="w-4 h-4" />
             </Button>
           </CardAction>
         </CardHeader>
@@ -70,6 +76,8 @@ export function IndexPage() {
             </TabsContent>
           </CardContent>
         </Tabs>
+
+        <ReviewPrompt />
       </Card>
     </div>
   )
